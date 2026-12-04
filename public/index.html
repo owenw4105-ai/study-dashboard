@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Study Dashboard</h1>
+    <div class="top-actions">
+      <button id="export-btn" class="ghost" type="button">Export</button>
+      <label class="ghost file-btn">Import<input id="import-input" type="file" accept="application/json" hidden></label>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Summary">
+      <div class="card stat"><span class="label">This week</span><strong id="stat-week">0m</strong></div>
+      <div class="card stat"><span class="label">Today</span><strong id="stat-today">0m</strong></div>
+      <div class="card stat"><span class="label">Streak</span><strong id="stat-streak">0 days</strong></div>
+      <div class="card stat"><span class="label">Open tasks</span><strong id="stat-open">0</strong></div>
+    </section>
+
+    <section class="grid">
+      <div class="card timer">
+        <h2>Study timer</h2>
+        <div id="timer-display" class="timer-display" role="timer" aria-live="off">00:00:00</div>
+        <div class="row">
+          <select id="timer-course" aria-label="Course for this session"></select>
+          <button id="timer-toggle" type="button" class="primary">Start</button>
+        </div>
+        <p class="hint">The session is saved when you press Stop. It keeps counting if you reload the page.</p>
+        <details>
+          <summary>Add a session by hand</summary>
+          <form id="manual-form" class="row wrap">
+            <select id="manual-course" aria-label="Course"></select>
+            <input id="manual-minutes" type="number" min="1" max="1440" placeholder="Minutes" required>
+            <input id="manual-date" type="date" required>
+            <button type="submit">Add</button>
+          </form>
+        </details>
+      </div>
+
+      <div class="card goal">
+        <h2>Weekly goal</h2>
+        <div class="goal-row">
+          <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goal-meter"><div id="goal-fill" class="meter-fill"></div></div>
+          <span id="goal-pct" class="goal-pct">0%</span>
+        </div>
+        <label class="row">Goal (hours / week)
+          <input id="goal-input" type="number" min="1" max="168" step="1">
+        </label>
+        <h3>Last 7 days</h3>
+        <div id="chart" class="chart" role="img" aria-label="Minutes studied per day for the last 7 days"></div>
+      </div>
+
+      <div class="card tasks">
+        <h2>Assignments &amp; tasks</h2>
+        <form id="task-form" class="row wrap">
+          <input id="task-title" type="text" maxlength="120" placeholder="What needs doing?" required>
+          <select id="task-course" aria-label="Course"></select>
+          <input id="task-due" type="date" aria-label="Due date">
+          <button type="submit" class="primary">Add</button>
+        </form>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="task-empty" class="hint" hidden>Nothing here yet. Add your first task above.</p>
+      </div>
+
+      <div class="card courses">
+        <h2>Courses</h2>
+        <form id="course-form" class="row">
+          <input id="course-name" type="text" maxlength="40" placeholder="e.g. Intro Psych" required>
+          <button type="submit">Add</button>
+        </form>
+        <ul id="course-list" class="course-list"></ul>
+        <h3>Time by course (7 days)</h3>
+        <ul id="course-totals" class="totals"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Your data is stored in this browser only. Use Export to back it up. Environment: <span id="env-label">…</span></p>
+  </footer>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
