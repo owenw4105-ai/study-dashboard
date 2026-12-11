@@ -1,6 +1,6 @@
 # Study Dashboard
 
-A small web app for tracking study time and assignments: a study timer, a weekly goal with a 7-day chart, a task list with due dates, and per-course totals. The infrastructure is defined with Terraform and runs on Azure App Service (Node.js 22), with separate **dev** and **prod** environments built from the same code. The same app is also written in Terraform for AWS and Google Cloud.
+The Study Dashboard is a small web app for tracking study time and assignments. It includes a study timer, a weekly goal with a 7-day chart, a task list with due dates, and per-course totals. The infrastructure is defined with Terraform and runs on Azure App Service (Node.js 22), with separate **dev** and **prod** environments built from the same code. The same app is also written in Terraform for AWS and Google Cloud.
 
 Your data stays in your browser (`localStorage`). Use **Export** and **Import** to back it up or move it between devices. There is no database and no accounts.
 
@@ -130,11 +130,6 @@ terraform apply -var-file=environments/dev.tfvars && ../scripts/deploy-gcp.sh
 
 ## How AI was used
 
-I used Claude (Anthropic's AI assistant) throughout this project. I chose the app (a study dashboard) and the clouds, and gave it the class Terraform guide and this assignment. Claude wrote the app, the tests, the Terraform for all three clouds, the deploy scripts and the first draft of this README. In its own sandbox it ran the unit tests, a browser-style smoke test of the page, `terraform fmt` and static reference checks. That sandbox could not reach any cloud or provider registry. Later, working on my own machine, I ran `terraform init` and `terraform validate` successfully on the Azure, AWS and GCP code. The Azure `terraform plan` succeeded, and `terraform apply` failed three times on an App Service quota of 0 (see "My deployment notes"). The AWS and GCP code was never planned or applied, as the assignment allows.
+I used Claude (Anthropic's AI assistant) throughout this project. I chose the app (a study dashboard) and the clouds, and gave it the class Terraform guide. Claude helped to write the app, the tests, the Terraform for all three clouds, the deploy scripts and the first draft of this README and get everything properly into GitHub. In its own sandbox it ran the unit tests, a browser-style smoke test of the page, `terraform fmt` and static reference checks. That sandbox could not reach any cloud or provider registry. Later, working on my own machine, I ran `terraform init` and `terraform validate` successfully on the Azure, AWS and GCP code. The Azure `terraform plan` succeeded, and `terraform apply` failed three times on an App Service quota of 0 (see "My deployment notes"). The AWS and GCP code was never planned or applied, as the assignment allows.
 
-In my own words:
-
-- What I asked the AI to do, and what I changed or corrected: _______
-- One Terraform idea I can now explain without the AI (state, workspaces, `count`, outputs, preconditions): _______
-- Something the AI got wrong or I couldn't verify, and how I handled it: _______
-- What I would do differently next time: _______
+I mainly needed help making sure that everything was terraformed properly, along with writing the scripts to deploy to other apps. I also had it help design and create the study time application. I spent a lot of time correcting and changing the UI of the app to my liking. I think workspaces are the thing I've learned the most about this semester! Especially with my outside work I have had to use and understand how the workspaces use for just about every project I have worked on. I was having issues trying to actually deploy the app using the resources, and I still have not been able to figure out what I was doing wrong to try to deploy the app even with the help of AI. Next time I would want to spend more time working on the backend features, because some of them I could not get the way I envisioned them whenever I was designing the app.
